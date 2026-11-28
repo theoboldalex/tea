@@ -1,14 +1,14 @@
-# c-tree
+# 🫖 tea
 
-tree - print a directory hierarchy as an indented list
+tea - print a directory hierarchy as an indented list
 
 ## Synopsis
 
-    tree [dir]
+    tea [dir]
 
 ## Description
 
-tree recursively lists the contents of *dir*, or the current directory if
+tea recursively lists the contents of *dir*, or the current directory if
 none is given, one entry per line. Each level of depth is indented by two
 spaces.
 
@@ -29,7 +29,7 @@ Directories are shown in colour when standard output is a terminal.
 
 ## Installation
 
-Edit the Makefile to match your local setup (tree is installed into the
+Edit the Makefile to match your local setup (tea is installed into the
 /usr/local namespace by default), then run as root:
 
     make clean install
