@@ -30,7 +30,7 @@ static walk(const char *path, int indent) {
     while ((dp = readdir(dir)) != NULL) {
         const char *name = dp->d_name;
 
-        if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) {
+        if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0 || strcmp(name, ".git") == 0) {
             continue;
         }
 
@@ -55,7 +55,8 @@ static walk(const char *path, int indent) {
     return 0;
 }
 
-int main(int argc, char **argv) {
+int 
+main(int argc, char **argv) {
     /* default path is current dir */
     const char *path = ".";
 
