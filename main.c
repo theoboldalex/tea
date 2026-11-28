@@ -1,6 +1,5 @@
 #include <dirent.h>
 #include <limits.h>
-#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -8,7 +7,8 @@
 #define BLUE "\x1b[1;34m"
 #define RESET "\x1b[0m"
 
-void print_file(const char *name, int is_dir, int indent) {
+void
+static print_file(const char *name, int is_dir, int indent) {
     printf("%*s", indent * 2, "");
     if (is_dir) {
         printf("%s%s%s\n", BLUE, name, RESET);
@@ -17,7 +17,8 @@ void print_file(const char *name, int is_dir, int indent) {
     }
 }
 
-int walk(const char *path, int indent) {
+int
+static walk(const char *path, int indent) {
     DIR *dir = opendir(path);
 
     if (!dir) {
