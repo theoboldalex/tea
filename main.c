@@ -1,5 +1,5 @@
 /* See LICENSE file for copyright and license details. */
-/* tree - print a directory hierarchy as an indented list. */
+/* tea - print a directory hierarchy as an indented list. */
 
 #include <dirent.h>
 #include <limits.h>
@@ -33,7 +33,6 @@ skip(const char *name)
 	for (i = 0; i < LEN(skipdescend); i++)
 		if (!strcmp(name, skipdescend[i]))
 			return 1;
-
 	return 0;
 }
 
