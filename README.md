@@ -1,4 +1,4 @@
-# tree
+# c-tree
 
 tree - print a directory hierarchy as an indented list
 
