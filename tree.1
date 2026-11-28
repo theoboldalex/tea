@@ -1,0 +1,30 @@
+.TH TREE 1
+.SH NAME
+tree \- print a directory hierarchy as an indented list
+.SH SYNOPSIS
+.B tree
+.RI [ dir ]
+.SH DESCRIPTION
+.B tree
+recursively lists the contents of
+.IR dir ,
+or the current directory if none is given, one entry per line.
+Each level of depth is indented by two spaces.
+.P
+Hidden files are listed.
+Symbolic links are listed but not followed.
+The directories .git, node_modules and vendor are listed but not entered;
+this list is set at compile time in the source.
+Entries appear in the order the directory returns them and are not sorted.
+.P
+Directories are shown in colour when standard output is a terminal.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If set, colour is never used.
+.SH EXIT STATUS
+0 on success.
+1 on a usage error or if any entry could not be read.
+.SH SEE ALSO
+.BR find (1),
+.BR ls (1)
