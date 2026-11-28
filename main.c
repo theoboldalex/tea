@@ -1,20 +1,38 @@
 #include <dirent.h>
 #include <limits.h>
+#include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include <sys/stat.h>
 
 #define BLUE "\x1b[1;34m"
 #define RESET "\x1b[0m"
+#define LEN(a) (sizeof(a) / sizeof((a)[0]))
+
+static int colour;
+static const char *skipdescend[] = { ".git", "node_modules", "vendor" };
 
 static void
-print_file(const char *name, int is_dir, int indent) {
+printfile(const char *name, int is_dir, int indent) {
     printf("%*s", indent * 2, "");
-    if (is_dir) {
+    if (is_dir && colour) {
         printf("%s%s%s\n", BLUE, name, RESET);
     } else {
         printf("%s\n", name);
     }
+}
+
+static int
+skip(const char *name) {
+    for (size_t i = 0; i < LEN(skipdescend); i++) {
+        if (strcmp(name, skipdescend[i]) == 0) {
+            return 1;
+        }
+    }
+
+    return 0;
 }
 
 static int
@@ -35,22 +53,26 @@ walk(const char *path, int indent) {
             continue;
         }
 
-        char sub_path[PATH_MAX];
-        snprintf(sub_path, sizeof(sub_path), "%s/%s", path, name);
+        char subpath[PATH_MAX];
+        if (snprintf(subpath, sizeof(subpath), "%s/%s", path, name) >= (int)sizeof(subpath)) {
+            fprintf(stderr, "%s/%s: path too long\n", path, name);
+            ret = 1;
+            continue;
+        }
 
         struct stat st;
-        if (lstat(sub_path, &st) == -1) {
-            perror(sub_path);
+        if (lstat(subpath, &st) == -1) {
+            perror(subpath);
             ret = 1;
             continue;
         }
 
         if (S_ISDIR(st.st_mode)) {
-            print_file(name, 1, indent);
-            if (strcmp(name, ".git") == 0) continue;
-            if (walk(sub_path, indent + 1)) ret = 1;
+            printfile(name, 1, indent);
+            if (skip(name)) continue;
+            if (walk(subpath, indent + 1)) ret = 1;
         } else {
-            print_file(name, 0, indent);
+            printfile(name, 0, indent);
         }
     }
 
@@ -58,7 +80,7 @@ walk(const char *path, int indent) {
     return ret;
 }
 
-int 
+int
 main(int argc, char **argv) {
     if (argc > 2) {
         fprintf(stderr, "usage: %s [dir]\n", argv[0]);
@@ -71,5 +93,6 @@ main(int argc, char **argv) {
         path = argv[1];
     }
 
+    colour = isatty(STDOUT_FILENO) && !getenv("NO_COLOR");
     return walk(path, 0);
 }
