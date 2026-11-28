@@ -62,7 +62,10 @@ int main(int argc, char **argv) {
         path = argv[1];
     }
 
-    int err = walk(path, 0);
+    if (argc > 2) {
+        fprintf(stderr, "usage: %s [dir]\n", argv[0]);
+        return 1;
+    }
 
-    return err;
+    return walk(path, 0);
 }
